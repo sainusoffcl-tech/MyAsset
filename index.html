@@ -3,56 +3,46 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#063b66">
-  <meta name="description" content="Prototype pemesanan tiket speedboat GoSpeedMalut.">
-  <title>GoSpeedMalut — Tiket Speedboat</title>
-
+  <title>GoSpeedMalut — Tiket Speedboat Maluku Utara</title>
   <style>
     :root {
       --navy: #063b66;
-      --blue: #087fbd;
-      --cyan: #43d5e9;
-      --pale: #eaf7ff;
-      --ink: #17334b;
-      --muted: #6b8295;
+      --blue: #087fba;
+      --cyan: #38c7e8;
+      --pale: #eaf7fc;
+      --ink: #16344b;
+      --muted: #6b8294;
+      --line: #dce9f0;
       --white: #fff;
-      --line: #dce9f2;
-      --green: #13795b;
-      --shadow: 0 12px 32px rgba(6, 59, 102, .09);
     }
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Arial, sans-serif;
+      background: #f4f9fc;
       color: var(--ink);
-      background: #f5faff;
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Arial, sans-serif;
     }
 
     button, input, select { font: inherit; }
     button { cursor: pointer; }
 
-    .wrap {
-      width: min(100% - 32px, 1000px);
-      margin: auto;
-    }
-
-    header {
-      color: white;
+    .topbar {
       background: var(--navy);
+      color: white;
+      padding: 15px 20px;
     }
 
     .nav {
-      min-height: 72px;
+      max-width: 1080px;
+      margin: auto;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
 
@@ -60,430 +50,471 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      color: white;
-      text-decoration: none;
-    }
-
-    .logo {
-      display: grid;
-      place-items: center;
-      width: 43px;
-      height: 43px;
-      border-radius: 14px;
-      background: rgba(255,255,255,.13);
-      font-size: 25px;
-    }
-
-    .brand strong {
-      display: block;
-      font-size: 19px;
+      font-size: 20px;
+      font-weight: 800;
       letter-spacing: -.5px;
     }
 
-    .brand small {
-      color: #b8e8ff;
-      font-size: 11px;
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #ffffff20;
+      font-size: 24px;
     }
 
-    .nav-tag {
-      border: 1px solid rgba(255,255,255,.3);
+    .brand small {
+      display: block;
+      margin-top: 2px;
+      color: #bfeaff;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+    }
+
+    .nav-label {
+      border: 1px solid #ffffff40;
       border-radius: 30px;
-      padding: 7px 10px;
+      padding: 8px 12px;
       font-size: 11px;
-      color: #e0f5ff;
+      color: #e0f7ff;
     }
 
     .hero {
-      overflow: hidden;
       position: relative;
-      padding: 40px 0 54px;
+      overflow: hidden;
+      background: linear-gradient(130deg, #063b66, #087fba 70%, #26b6d7);
       color: white;
-      background:
-        radial-gradient(ellipse at 90% 10%, #1596c8 0, transparent 35%),
-        linear-gradient(135deg, #063b66, #087eae);
+      padding: 38px 20px 88px;
     }
 
-    .hero h1 {
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid #ffffff20;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 350px;
+      height: 350px;
+      right: -140px;
+      top: -160px;
+    }
+
+    .hero::after {
+      width: 270px;
+      height: 270px;
+      right: -100px;
+      top: -120px;
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 11px;
+      border: 1px solid #ffffff45;
+      border-radius: 30px;
+      font-size: 11px;
+      color: #e1f8ff;
+      margin-bottom: 16px;
+    }
+
+    h1 {
       margin: 0;
-      max-width: 650px;
-      font-size: clamp(29px, 6vw, 48px);
+      max-width: 540px;
+      font-size: clamp(30px, 6vw, 48px);
       line-height: 1.12;
       letter-spacing: -1.5px;
     }
 
-    .hero h1 span { color: #7ceafa; }
-
     .hero p {
-      max-width: 460px;
-      margin: 15px 0 24px;
-      color: #d7f0ff;
-      font-size: 15px;
+      max-width: 440px;
+      color: #d9f2ff;
+      line-height: 1.7;
+      font-size: 14px;
+      margin: 15px 0 0;
     }
 
-    .hero-art {
-      position: absolute;
-      right: 4%;
-      bottom: 22px;
-      opacity: .16;
-      font-size: clamp(90px, 18vw, 180px);
-      transform: rotate(-7deg);
-      pointer-events: none;
-    }
-
-    .search-card {
+    main {
+      max-width: 1080px;
+      margin: -58px auto 0;
+      padding: 0 16px 35px;
       position: relative;
-      z-index: 1;
-      margin-top: -25px;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: white;
-      box-shadow: var(--shadow);
+      z-index: 2;
     }
 
-    .section-label {
+    .panel {
+      background: white;
+      border: 1px solid #e4eef4;
+      border-radius: 20px;
+      box-shadow: 0 12px 38px #063b6610;
+      padding: 22px;
+    }
+
+    .section-heading {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin: 0 0 16px;
-      font-size: 18px;
-      font-weight: 750;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading .symbol {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--pale);
+      font-size: 19px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: -.3px;
+    }
+
+    .subheading {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 15px;
+      gap: 14px;
     }
 
     .field label {
       display: block;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       font-size: 12px;
       font-weight: 700;
-      color: #4c6579;
     }
 
-    .field input, .field select {
+    .field select, .field input {
       width: 100%;
       min-width: 0;
-      min-height: 47px;
-      padding: 11px;
-      border: 1px solid #d7e4ee;
-      border-radius: 10px;
-      outline: none;
-      background: #fbfdff;
-      color: var(--ink);
-    }
-
-    .field input:focus, .field select:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px #087fbd18;
-    }
-
-    .primary {
-      width: 100%;
-      min-height: 49px;
-      padding: 12px 16px;
-      border: 0;
+      height: 48px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
       border-radius: 11px;
-      color: white;
-      background: var(--blue);
-      font-weight: 750;
-      transition: background .2s;
+      background: white;
+      color: var(--ink);
+      outline: none;
     }
 
-    .primary:hover { background: var(--navy); }
+    .field select:focus, .field input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #087fba18;
+    }
 
-    .search-button { margin-top: 17px; }
-
-    main { padding-bottom: 36px; }
-
-    .notice {
-      margin: 20px 0;
-      padding: 12px 14px;
-      border: 1px solid #f3dba2;
+    .search-button {
+      width: 100%;
+      border: 0;
       border-radius: 12px;
-      background: #fff9e9;
-      color: #795516;
-      font-size: 12px;
+      background: linear-gradient(110deg, var(--blue), #0867a0);
+      color: white;
+      font-weight: 750;
+      padding: 15px;
+      margin-top: 17px;
+      box-shadow: 0 7px 15px #087fba25;
     }
 
-    .section { margin-top: 30px; }
+    .search-button:active { transform: scale(.99); }
 
-    .section-head {
-      display: flex;
-      justify-content: space-between;
+    .hint {
+      margin: 12px 0 0;
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .results {
+      margin-top: 24px;
+    }
+
+    .results-title {
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+
+    .schedule {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .demo-label {
+      display: inline-block;
+      background: #fff3d9;
+      color: #875a08;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .4px;
+    }
+
+    .route-line {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin: 19px 0;
     }
 
-    .section-head h2 {
-      margin: 0;
-      font-size: 22px;
-      letter-spacing: -.5px;
+    .route-place:last-child { text-align: right; }
+
+    .route-place strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.4;
     }
 
-    .section-head p {
-      margin: 4px 0 0;
+    .route-place small {
+      display: block;
+      margin-top: 5px;
       color: var(--muted);
+      font-size: 11px;
+    }
+
+    .route-arrow {
+      color: var(--blue);
+      font-size: 23px;
+    }
+
+    .schedule-info {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 5px;
+    }
+
+    .info-value {
+      font-weight: 750;
       font-size: 13px;
     }
 
-    .count {
-      padding: 6px 10px;
-      border-radius: 20px;
-      background: #dff5ff;
-      color: #075985;
-      white-space: nowrap;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .trips {
-      display: grid;
-      gap: 14px;
-    }
-
-    .trip {
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 17px;
-      background: white;
-      box-shadow: 0 5px 16px rgba(6,59,102,.035);
-    }
-
-    .trip-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: start;
-      gap: 12px;
-    }
-
-    .boat-name { font-weight: 750; font-size: 16px; }
-    .boat-type { color: var(--muted); font-size: 12px; }
-
-    .sim-badge {
-      padding: 5px 8px;
-      border-radius: 8px;
-      color: #795516;
-      background: #fff3d5;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    .route {
-      display: grid;
-      grid-template-columns: 1fr 42px 1fr;
-      align-items: center;
-      gap: 8px;
-      margin: 20px 0;
-    }
-
-    .route strong { display: block; font-size: 18px; }
-    .route small { color: var(--muted); font-size: 11px; }
-
-    .route-end:last-child { text-align: right; }
-
-    .route-line {
-      position: relative;
-      border-top: 2px dashed #8acfe8;
-    }
-
-    .route-line:after {
-      content: "›";
-      position: absolute;
-      top: -17px;
-      right: -2px;
-      color: var(--blue);
-      font-size: 25px;
-    }
-
-    .trip-bottom {
+    .price-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid #edf2f6;
+      gap: 10px;
+      padding-top: 16px;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: 850;
+      color: var(--navy);
     }
 
     .price small {
       display: block;
-      color: var(--muted);
       font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 3px;
     }
 
-    .price strong { color: var(--navy); font-size: 19px; }
-
-    .choose {
-      padding: 11px 17px;
+    .disabled-button {
       border: 0;
       border-radius: 10px;
-      color: white;
-      background: var(--navy);
-      font-weight: 700;
-    }
-
-    .choose:disabled {
-      opacity: .4;
-      cursor: not-allowed;
+      background: #e5edf2;
+      color: #657b8b;
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 750;
     }
 
     .empty {
-      padding: 24px;
-      border: 1px dashed #b8d5e6;
+      padding: 23px 16px;
+      border: 1px dashed #b8d2e1;
       border-radius: 15px;
       text-align: center;
       color: var(--muted);
-      background: white;
-    }
-
-    .booking {
-      margin-top: 30px;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: white;
-      box-shadow: var(--shadow);
-    }
-
-    .booking h2 { margin: 0 0 6px; font-size: 22px; }
-    .booking > p { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
-
-    .booking-summary {
-      margin-bottom: 18px;
-      padding: 13px;
-      border-radius: 11px;
-      background: var(--pale);
+      background: #ffffffb5;
       font-size: 13px;
+      line-height: 1.7;
     }
-
-    .full-field { margin-top: 14px; }
-
-    .success {
-      margin-top: 16px;
-      padding: 15px;
-      border-radius: 12px;
-      background: #e8f8ef;
-      color: var(--green);
-      overflow-wrap: anywhere;
-      font-size: 13px;
-    }
-
-    .hidden { display: none !important; }
 
     .features {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 28px;
+      gap: 12px;
+      margin-top: 23px;
     }
 
     .feature {
-      padding: 15px 9px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      text-align: center;
       background: white;
+      border: 1px solid #e4eef4;
+      border-radius: 15px;
+      padding: 16px 12px;
     }
 
-    .feature span { display: block; font-size: 25px; }
-    .feature strong { display: block; margin-top: 6px; font-size: 12px; }
-    .feature small { color: var(--muted); font-size: 10px; }
+    .feature-icon { font-size: 22px; }
+    .feature strong {
+      display: block;
+      font-size: 12px;
+      margin: 9px 0 5px;
+    }
+
+    .feature p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #fff8e9;
+      color: #75541c;
+      font-size: 11px;
+      line-height: 1.7;
+    }
 
     footer {
-      margin-top: 30px;
-      padding: 26px 0;
-      color: #d5eafa;
-      background: var(--navy);
       text-align: center;
-      font-size: 12px;
+      padding: 24px 16px 30px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
     }
 
-    footer strong { color: white; }
-    footer p { margin: 6px 0; }
+    footer strong { color: var(--navy); }
 
-    @media (min-width: 700px) {
+    @media (min-width: 760px) {
+      .hero { padding-top: 54px; padding-bottom: 100px; }
+      main { padding-left: 24px; padding-right: 24px; }
       .form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .trips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero { padding: 58px 0 70px; }
-      .search-card { padding: 27px; }
-      .booking { padding: 28px; }
+      .features { gap: 18px; }
     }
 
-    @media (max-width: 390px) {
-      .wrap { width: min(100% - 22px, 1000px); }
-      .search-card, .booking { padding: 16px; }
-      .form-grid { gap: 12px; }
-      .route strong { font-size: 16px; }
-      .nav-tag { font-size: 10px; }
+    @media (max-width: 420px) {
+      .hero { padding: 30px 17px 83px; }
+      .panel { padding: 17px; }
+      .brand { font-size: 18px; }
+      .nav-label { font-size: 10px; padding: 7px 9px; }
+      .route-line { gap: 6px; }
+      .route-place strong { font-size: 13px; }
+      .features { gap: 8px; }
+      .feature { padding: 12px 9px; }
+      .feature strong { font-size: 11px; }
+      .feature p { font-size: 10px; }
+      .price { font-size: 19px; }
     }
   </style>
 </head>
-
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#" aria-label="GoSpeedMalut beranda">
-        <div class="logo">🚤</div>
+  <header class="topbar">
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-icon">⛵</div>
         <div>
-          <strong>GoSpeedMalut</strong>
-          <small>Jelajahi Maluku Utara</small>
+          GoSpeedMalut
+          <small>JELAJAHI MALUKU UTARA</small>
         </div>
-      </a>
-      <span class="nav-tag">PROTOTYPE v2</span>
+      </div>
+      <div class="nav-label">PROTOTIPE WEBSITE</div>
     </div>
   </header>
 
   <section class="hero">
-    <div class="wrap">
-      <h1>Perjalanan laut lebih <span>mudah.</span></h1>
+    <div class="hero-inner">
+      <div class="eyebrow">🌊 Layanan perjalanan antarpulau</div>
+      <h1>Perjalanan laut,<br>lebih mudah.</h1>
       <p>
-        Cari perjalanan speedboat, pilih jadwal,
-        dan rencanakan perjalananmu bersama GoSpeedMalut.
+        Cari rute speedboat, lihat jadwal, dan rencanakan perjalanan
+        antarpulau di Maluku Utara dalam satu tempat.
       </p>
     </div>
-    <div class="hero-art" aria-hidden="true">🌊</div>
   </section>
 
-  <main class="wrap">
-    <section class="search-card" id="pencarian">
-      <h2 class="section-label">🔎 Cari Perjalanan</h2>
+  <main>
+    <section class="panel">
+      <div class="section-heading">
+        <div class="symbol">⌕</div>
+        <div>
+          <h2>Cari tiket speedboat</h2>
+          <p class="subheading">Pilih perjalanan yang kamu inginkan.</p>
+        </div>
+      </div>
 
       <form id="searchForm">
         <div class="form-grid">
           <div class="field">
-            <label for="asal">Pelabuhan asal</label>
-            <select id="asal" required>
-              <option value="Ternate">Ternate</option>
-              <option value="Tidore">Tidore</option>
-              <option value="Sofifi">Sofifi</option>
-              <option value="Bacan">Bacan</option>
+            <label for="origin">Pelabuhan asal</label>
+            <select id="origin" required>
+              <option value="1">Kotabaru, Ternate</option>
+              <option value="2">Mangga Dua, Ternate</option>
+              <option value="3">Sofifi</option>
+              <option value="4">Guraping, Oba</option>
+              <option value="5">Loleo</option>
+              <option value="6">Moti</option>
+              <option value="7">Makeang</option>
+              <option value="8">Labuha</option>
+              <option value="9">Rum</option>
+              <option value="10">Kayoa</option>
+              <option value="11">Goto</option>
+              <option value="12">Sidangoli</option>
+              <option value="13">Saketa</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="tujuan">Pelabuhan tujuan</label>
-            <select id="tujuan" required>
-              <option value="Tidore">Tidore</option>
-              <option value="Ternate">Ternate</option>
-              <option value="Sofifi">Sofifi</option>
-              <option value="Bacan">Bacan</option>
+            <label for="destination">Pelabuhan tujuan</label>
+            <select id="destination" required>
+              <option value="3">Sofifi</option>
+              <option value="1">Kotabaru, Ternate</option>
+              <option value="2">Mangga Dua, Ternate</option>
+              <option value="4">Guraping, Oba</option>
+              <option value="5">Loleo</option>
+              <option value="6">Moti</option>
+              <option value="7">Makeang</option>
+              <option value="8">Labuha</option>
+              <option value="9">Rum</option>
+              <option value="10">Kayoa</option>
+              <option value="11">Goto</option>
+              <option value="12">Sidangoli</option>
+              <option value="13">Saketa</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="tanggal">Tanggal berangkat</label>
-            <input id="tanggal" type="date" required>
+            <label for="travelDate">Tanggal berangkat</label>
+            <input id="travelDate" type="date" value="2026-10-20" required>
           </div>
 
           <div class="field">
-            <label for="penumpang">Jumlah penumpang</label>
-            <select id="penumpang">
+            <label for="passengers">Jumlah penumpang</label>
+            <select id="passengers" required>
               <option value="1">1 penumpang</option>
-              <option value="2">2 penumpang</option>
+              <option value="2" selected>2 penumpang</option>
               <option value="3">3 penumpang</option>
               <option value="4">4 penumpang</option>
               <option value="5">5 penumpang</option>
@@ -492,328 +523,212 @@
           </div>
         </div>
 
-        <button class="primary search-button" type="submit">
-          Cari Jadwal Speedboat →
-        </button>
+        <button class="search-button" type="submit">Cari jadwal →</button>
+        <p class="hint">
+          Saat ini pencarian menggunakan data demo. Jadwal dan ketersediaan
+          resmi belum terhubung ke database.
+        </p>
       </form>
     </section>
 
-    <div class="notice">
-      ⚠️ <strong>Mode demonstrasi.</strong>
-      Jadwal, armada, harga, dan ketersediaan di halaman ini
-      adalah data contoh, bukan penawaran perjalanan nyata.
-      Jangan gunakan untuk melakukan pembayaran.
-    </div>
-
-    <section class="section" id="hasil">
-      <div class="section-head">
-        <div>
-          <h2>Jadwal Perjalanan</h2>
-          <p id="routeDescription">Contoh pilihan perjalanan</p>
+    <section class="results" id="results" aria-live="polite">
+      <h2 class="results-title">Contoh jadwal perjalanan</h2>
+      <div class="schedule">
+        <span class="demo-label">DEMO · BUKAN JADWAL RESMI</span>
+        <div class="route-line">
+          <div class="route-place">
+            <strong>Kotabaru</strong>
+            <small>Ternate · 08.00 WIT</small>
+          </div>
+          <div class="route-arrow">→</div>
+          <div class="route-place">
+            <strong>Sofifi</strong>
+            <small>Maluku Utara</small>
+          </div>
         </div>
-        <span class="count" id="tripCount">3 pilihan</span>
+        <div class="schedule-info">
+          <div>
+            <div class="info-label">Tanggal</div>
+            <div class="info-value">20 Oktober 2026</div>
+          </div>
+          <div>
+            <div class="info-label">Armada</div>
+            <div class="info-value">Speedboat Demo A</div>
+          </div>
+          <div>
+            <div class="info-label">Kapasitas armada</div>
+            <div class="info-value">20 kursi</div>
+          </div>
+          <div>
+            <div class="info-label">Status</div>
+            <div class="info-value">Menunggu konfirmasi</div>
+          </div>
+        </div>
+        <div class="price-row">
+          <div class="price">
+            Rp63.000
+            <small>per penumpang dewasa · tarif demo</small>
+          </div>
+          <button class="disabled-button" type="button"
+            title="Pemesanan belum diaktifkan" disabled>
+            Pesan tiket
+          </button>
+        </div>
       </div>
-      <div class="trips" id="tripList"></div>
-    </section>
-
-    <section class="booking hidden" id="booking">
-      <h2>Data Penumpang</h2>
-      <p>Isi data contoh untuk mencoba alur pemesanan.</p>
-
-      <div class="booking-summary" id="bookingSummary"></div>
-
-      <form id="bookingForm">
-        <div class="field">
-          <label for="nama">Nama lengkap</label>
-          <input id="nama" type="text" maxlength="100"
-            autocomplete="name" placeholder="Masukkan nama lengkap" required>
-        </div>
-
-        <div class="field full-field">
-          <label for="identitas">Nomor identitas (simulasi)</label>
-          <input id="identitas" type="text" maxlength="30"
-            placeholder="Masukkan nomor identitas" required>
-        </div>
-
-        <div class="field full-field">
-          <label for="kontak">Nomor WhatsApp (simulasi)</label>
-          <input id="kontak" type="tel" maxlength="20"
-            autocomplete="tel" placeholder="Contoh: 08xxxxxxxxxx" required>
-        </div>
-
-        <button class="primary" type="submit" style="margin-top:20px">
-          Buat Ringkasan Pemesanan
-        </button>
-      </form>
-
-      <div id="bookingResult" aria-live="polite"></div>
     </section>
 
     <section class="features">
       <div class="feature">
-        <span>🗓️</span>
-        <strong>Pilih Jadwal</strong>
-        <small>Rencana perjalanan</small>
+        <div class="feature-icon">⚓</div>
+        <strong>Pilihan pelabuhan</strong>
+        <p>Kenali rute perjalanan antarpulau.</p>
       </div>
       <div class="feature">
-        <span>🛥️</span>
-        <strong>Pilih Armada</strong>
-        <small>Bandingkan pilihan</small>
+        <div class="feature-icon">🗓️</div>
+        <strong>Info perjalanan</strong>
+        <p>Lihat contoh tanggal dan waktu keberangkatan.</p>
       </div>
       <div class="feature">
-        <span>🎫</span>
-        <strong>Tiket Digital</strong>
-        <small>Fitur pengembangan</small>
+        <div class="feature-icon">🎫</div>
+        <strong>Rencana e-tiket</strong>
+        <p>Sistem tiket digital akan dikembangkan berikutnya.</p>
       </div>
     </section>
+
+    <div class="notice">
+      <strong>Catatan demonstrasi:</strong> Website ini masih berupa prototipe.
+      Jadwal belum dikonfirmasi operator, pembayaran QRIS belum aktif,
+      dan pemesanan maupun pengiriman tiket melalui WhatsApp belum tersedia.
+      Harga anak Rp0 di database juga masih nilai sementara, bukan tarif resmi.
+    </div>
   </main>
 
   <footer>
-    <div class="wrap">
-      <strong>🚤 GoSpeedMalut</strong>
-      <p>Mudah, Cepat, Sampai Tujuan.</p>
-      <p>© 2026 GoSpeedMalut · Prototype demonstrasi</p>
-    </div>
+    <strong>GoSpeedMalut</strong><br>
+    Prototipe sistem informasi perjalanan speedboat Maluku Utara.<br>
+    © 2026 GoSpeedMalut
   </footer>
 
   <script>
-    const trips = [
-      {
-        id: "A",
-        boat: "Speedboat Express",
-        type: "Armada contoh · Kelas reguler",
-        depart: "08.00",
-        arrive: "08.30",
-        price: 75000,
-        seats: 12
-      },
-      {
-        id: "B",
-        boat: "Malut Bahari",
-        type: "Armada contoh · Kelas reguler",
-        depart: "10.00",
-        arrive: "10.35",
-        price: 85000,
-        seats: 8
-      },
-      {
-        id: "C",
-        boat: "Samudra Cepat",
-        type: "Armada contoh · Kelas nyaman",
-        depart: "13.00",
-        arrive: "13.30",
-        price: 100000,
-        seats: 6
-      }
-    ];
+    const form = document.getElementById("searchForm");
+    const origin = document.getElementById("origin");
+    const destination = document.getElementById("destination");
+    const travelDate = document.getElementById("travelDate");
+    const results = document.getElementById("results");
 
-    const $ = id => document.getElementById(id);
-    let selectedTrip = null;
-    let currentSearch = null;
+    const portNames = {
+      1: "Kotabaru, Ternate",
+      2: "Mangga Dua, Ternate",
+      3: "Sofifi",
+      4: "Guraping, Oba",
+      5: "Loleo",
+      6: "Moti",
+      7: "Makeang",
+      8: "Labuha",
+      9: "Rum",
+      10: "Kayoa",
+      11: "Goto",
+      12: "Sidangoli",
+      13: "Saketa"
+    };
 
-    const rupiah = amount => new Intl.NumberFormat("id-ID", {
-      style: "currency",
-      currency: "IDR",
-      maximumFractionDigits: 0
-    }).format(amount);
-
-    const today = new Date();
-    const localDate = new Date(
-      today.getTime() - today.getTimezoneOffset() * 60000
-    ).toISOString().slice(0, 10);
-
-    $("tanggal").min = localDate;
-    $("tanggal").value = localDate;
-
-    function renderTrips() {
-      const { asal, tujuan, tanggal, penumpang } = currentSearch;
-
-      $("routeDescription").textContent =
-        `${asal} → ${tujuan} · ${tanggal} · ${penumpang} penumpang`;
-
-      $("tripCount").textContent = `${trips.length} pilihan`;
-
-      $("tripList").innerHTML = trips.map(trip => `
-        <article class="trip">
-          <div class="trip-top">
-            <div>
-              <div class="boat-name">${trip.boat}</div>
-              <div class="boat-type">${trip.type}</div>
-            </div>
-            <span class="sim-badge">SIMULASI</span>
-          </div>
-
-          <div class="route">
-            <div class="route-end">
-              <strong>${trip.depart}</strong>
-              <small>${asal}</small>
-            </div>
-            <div class="route-line"></div>
-            <div class="route-end">
-              <strong>${trip.arrive}</strong>
-              <small>${tujuan}</small>
-            </div>
-          </div>
-
-          <div class="trip-bottom">
-            <div class="price">
-              <small>Contoh harga / orang</small>
-              <strong>${rupiah(trip.price)}</strong>
-              <small>${trip.seats} kursi contoh</small>
-            </div>
-            <button class="choose" type="button"
-              data-trip="${trip.id}">
-              Pilih
-            </button>
-          </div>
-        </article>
-      `).join("");
-
-      $("booking").classList.add("hidden");
-      $("bookingResult").replaceChildren();
-      selectedTrip = null;
-
-      $("tripList").querySelectorAll("[data-trip]").forEach(button => {
-        button.addEventListener("click", () => {
-          selectedTrip = trips.find(
-            trip => trip.id === button.dataset.trip
-          );
-
-          const total = selectedTrip.price * Number(penumpang);
-
-          $("bookingSummary").textContent =
-            `${selectedTrip.boat} · ${asal} ke ${tujuan} · ` +
-            `${selectedTrip.depart} · ${penumpang} penumpang · ` +
-            `Total simulasi ${rupiah(total)}`;
-
-          $("booking").classList.remove("hidden");
-          $("booking").scrollIntoView({ behavior: "smooth" });
-        });
+    function formatDate(dateString) {
+      const parts = dateString.split("-").map(Number);
+      const date = new Date(parts[0], parts[1] - 1, parts[2]);
+      return date.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
       });
     }
 
-    $("searchForm").addEventListener("submit", event => {
+    origin.addEventListener("change", () => {
+      if (origin.value === destination.value) {
+        destination.value = origin.value === "3" ? "1" : "3";
+      }
+    });
+
+    destination.addEventListener("change", () => {
+      if (origin.value === destination.value) {
+        origin.value = destination.value === "3" ? "1" : "3";
+      }
+    });
+
+    form.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      const asal = $("asal").value;
-      const tujuan = $("tujuan").value;
-      const tanggal = $("tanggal").value;
+      const from = origin.value;
+      const to = destination.value;
+      const date = travelDate.value;
+      const count = document.getElementById("passengers").value;
 
-      if (asal === tujuan) {
+      if (from === to) {
         alert("Pelabuhan asal dan tujuan harus berbeda.");
         return;
       }
 
-      if (!tanggal || tanggal < localDate) {
-        alert("Pilih tanggal hari ini atau tanggal berikutnya.");
-        return;
+      if (from === "1" && to === "3" && date === "2026-10-20") {
+        results.innerHTML = `
+          <h2 class="results-title">Hasil pencarian</h2>
+          <div class="schedule">
+            <span class="demo-label">DEMO · BUKAN JADWAL RESMI</span>
+            <div class="route-line">
+              <div class="route-place">
+                <strong>${portNames[from]}</strong>
+                <small>08.00 WIT</small>
+              </div>
+              <div class="route-arrow">→</div>
+              <div class="route-place">
+                <strong>${portNames[to]}</strong>
+                <small>Tujuan</small>
+              </div>
+            </div>
+            <div class="schedule-info">
+              <div>
+                <div class="info-label">Tanggal</div>
+                <div class="info-value">${formatDate(date)}</div>
+              </div>
+              <div>
+                <div class="info-label">Armada</div>
+                <div class="info-value">Speedboat Demo A</div>
+              </div>
+              <div>
+                <div class="info-label">Jumlah penumpang</div>
+                <div class="info-value">${count} orang</div>
+              </div>
+              <div>
+                <div class="info-label">Status</div>
+                <div class="info-value">Menunggu konfirmasi</div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price">
+                Rp${(63000 * Number(count)).toLocaleString("id-ID")}
+                <small>total tarif demo untuk ${count} penumpang dewasa</small>
+              </div>
+              <button class="disabled-button" type="button" disabled>
+                Pesan tiket
+              </button>
+            </div>
+          </div>
+          <p class="hint">Harga total ini mengasumsikan semua penumpang dewasa.
+          Pemesanan dan pembayaran belum diaktifkan.</p>
+        `;
+      } else {
+        results.innerHTML = `
+          <h2 class="results-title">Hasil pencarian</h2>
+          <div class="empty">
+            <div style="font-size:28px;margin-bottom:8px">🌊</div>
+            <strong>Belum ada jadwal demo untuk pilihan ini.</strong><br>
+            Rute: ${portNames[from]} → ${portNames[to]}<br>
+            Tanggal: ${formatDate(date)}<br><br>
+            Jadwal resmi perlu dimuat dari database dan dikonfirmasi operator.
+          </div>
+        `;
       }
 
-      currentSearch = {
-        asal,
-        tujuan,
-        tanggal,
-        penumpang: Number($("penumpang").value)
-      };
-
-      renderTrips();
-      $("hasil").scrollIntoView({ behavior: "smooth" });
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-
-    $("bookingForm").addEventListener("submit", event => {
-      event.preventDefault();
-
-      if (!selectedTrip || !currentSearch) return;
-
-      const nama = $("nama").value.trim();
-      const identitas = $("identitas").value.trim();
-      const kontak = $("kontak").value.trim();
-
-      if (!nama || !identitas || !kontak) {
-        alert("Lengkapi semua data terlebih dahulu.");
-        return;
-      }
-
-      const total = selectedTrip.price * currentSearch.penumpang;
-
-      const result = document.createElement("div");
-      result.className = "success";
-
-      const heading = document.createElement("strong");
-      heading.textContent = "✓ Ringkasan simulasi berhasil dibuat";
-
-      const details = document.createElement("p");
-      details.textContent =
-        `Penumpang: ${nama}. Perjalanan: ${currentSearch.asal} ` +
-        `ke ${currentSearch.tujuan}. Armada: ${selectedTrip.boat}. ` +
-        `Tanggal: ${currentSearch.tanggal}. ` +
-        `Jumlah: ${currentSearch.penumpang} penumpang. ` +
-        `Total contoh: ${rupiah(total)}.`;
-
-      const warning = document.createElement("p");
-      warning.textContent =
-        "Ini hanya simulasi di browser. Data tidak dikirim ke server, " +
-        "tidak disimpan sebagai pemesanan, dan tidak ada tiket atau " +
-        "pembayaran yang diterbitkan.";
-
-      result.append(heading, details, warning);
-      $("bookingResult").replaceChildren(result);
-      result.scrollIntoView({ behavior: "smooth" });
-    });
-
-    currentSearch = {
-      asal: $("asal").value,
-      tujuan: $("tujuan").value,
-      tanggal: $("tanggal").value,
-      penumpang: Number($("penumpang").value)
-    };
-
-    renderTrips();
   </script>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-  const SUPABASE_URL = "https://uiqneinswxvcheevujsb.supabase.co/rest/v1/";
-  const SUPABASE_KEY = "sb_publishable_6Pg7vr6A20pCizx8cZCeTw_0xmW4lI7";
-
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-  
-async function cekKoneksiSupabase() {
-  let pesan = document.getElementById("status-supabase");
-
-  if (!pesan) {
-    pesan = document.createElement("p");
-    pesan.id = "status-supabase";
-    pesan.style.cssText =
-      "padding:12px;margin:16px;border-radius:8px;background:#e8f4ff;color:#123b5d;text-align:center;";
-    document.body.prepend(pesan);
-  }
-
-  pesan.textContent = "Sedang menguji koneksi Supabase...";
-
-  const { data, error } = await supabaseClient
-    .from("jadwal")
-    .select("id, status")
-    .eq("status", "Aktif")
-    .limit(5);
-
-  if (error) {
-    pesan.textContent =
-      "Koneksi gagal: " + error.message;
-    return;
-  }
-
-  pesan.textContent =
-    "Koneksi Supabase berhasil! Jadwal aktif ditemukan: " +
-    data.length;
-}
-cekKoneksiSupabase ();
-</script>
-
 </body>
 </html>
