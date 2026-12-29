@@ -2,733 +2,1549 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#063b66">
-  <title>GoSpeedMalut — Tiket Speedboat Maluku Utara</title>
-  <style>
-    :root {
-      --navy: #063b66;
-      --blue: #087fba;
-      --cyan: #38c7e8;
-      --pale: #eaf7fc;
-      --ink: #16344b;
-      --muted: #6b8294;
-      --line: #dce9f0;
-      --white: #fff;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123B2C">
+<title>MyAsset — Personal Wealth</title>
 
-    * { box-sizing: border-box; }
+<style>
+:root {
+  --green: #123B2C;
+  --green-light: #24543E;
+  --orange: #E99A48;
+  --bg: #FAF9F5;
+  --surface: #FFFFFF;
+  --ink: #26372D;
+  --muted: #788278;
+  --line: #E5E8DF;
+  --soft: #F1F4EE;
+  --shadow: 0 12px 32px rgba(18,59,44,.07);
+}
 
-    body {
-      margin: 0;
-      background: #f4f9fc;
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, Arial, sans-serif;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    button, input, select { font: inherit; }
-    button { cursor: pointer; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
 
-    .topbar {
-      background: var(--navy);
-      color: white;
-      padding: 15px 20px;
-    }
+button, input, select {
+  font: inherit;
+}
 
-    .nav {
-      max-width: 1080px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+button {
+  cursor: pointer;
+}
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -.5px;
-    }
+.topbar {
+  min-height: 72px;
+  padding: calc(env(safe-area-inset-top) + 10px) 20px 12px;
+  background: var(--green);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: #ffffff20;
-      font-size: 24px;
-    }
+.brand {
+  font-size: 23px;
+  font-weight: 850;
+}
 
-    .brand small {
-      display: block;
-      margin-top: 2px;
-      color: #bfeaff;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-    }
+.brand span {
+  color: var(--orange);
+}
 
-    .nav-label {
-      border: 1px solid #ffffff40;
-      border-radius: 30px;
-      padding: 8px 12px;
-      font-size: 11px;
-      color: #e0f7ff;
-    }
+.tagline {
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  color: #D4E2D8;
+  margin-top: 3px;
+}
 
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(130deg, #063b66, #087fba 70%, #26b6d7);
-      color: white;
-      padding: 38px 20px 88px;
-    }
+.icon-btn {
+  border: 1px solid #ffffff38;
+  background: #ffffff12;
+  color: white;
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+}
 
-    .hero::before, .hero::after {
-      content: "";
-      position: absolute;
-      border: 1px solid #ffffff20;
-      border-radius: 50%;
-      pointer-events: none;
-    }
+.layout {
+  max-width: 1180px;
+  margin: auto;
+  padding: 24px 20px 60px;
+  display: grid;
+  grid-template-columns: 220px minmax(0,1fr);
+  gap: 24px;
+}
 
-    .hero::before {
-      width: 350px;
-      height: 350px;
-      right: -140px;
-      top: -160px;
-    }
+.sidebar {
+  align-self: start;
+  position: sticky;
+  top: 18px;
+}
 
-    .hero::after {
-      width: 270px;
-      height: 270px;
-      right: -100px;
-      top: -120px;
-    }
+.nav-label {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+  font-weight: 800;
+  margin: 8px 12px 12px;
+}
 
-    .hero-inner {
-      max-width: 1080px;
-      margin: auto;
-      position: relative;
-      z-index: 1;
-    }
+.nav {
+  display: grid;
+  gap: 5px;
+}
 
-    .eyebrow {
-      display: inline-block;
-      padding: 7px 11px;
-      border: 1px solid #ffffff45;
-      border-radius: 30px;
-      font-size: 11px;
-      color: #e1f8ff;
-      margin-bottom: 16px;
-    }
+.nav button {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 12px 13px;
+  border-radius: 12px;
+  color: #536157;
+  font-weight: 650;
+  font-size: 13px;
+}
 
-    h1 {
-      margin: 0;
-      max-width: 540px;
-      font-size: clamp(30px, 6vw, 48px);
-      line-height: 1.12;
-      letter-spacing: -1.5px;
-    }
+.nav button.active {
+  background: #E8EFE8;
+  color: var(--green);
+}
 
-    .hero p {
-      max-width: 440px;
-      color: #d9f2ff;
-      line-height: 1.7;
-      font-size: 14px;
-      margin: 15px 0 0;
-    }
+.nav button span {
+  display: inline-block;
+  width: 25px;
+}
 
-    main {
-      max-width: 1080px;
-      margin: -58px auto 0;
-      padding: 0 16px 35px;
-      position: relative;
-      z-index: 2;
-    }
+.sidebar-note {
+  margin-top: 28px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
 
-    .panel {
-      background: white;
-      border: 1px solid #e4eef4;
-      border-radius: 20px;
-      box-shadow: 0 12px 38px #063b6610;
-      padding: 22px;
-    }
+.main {
+  min-width: 0;
+}
 
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 2px 0 22px;
+}
 
-    .section-heading .symbol {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--pale);
-      font-size: 19px;
-    }
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--green-light);
+  font-weight: 850;
+  text-transform: uppercase;
+}
 
-    h2 {
-      margin: 0;
-      font-size: 19px;
-      letter-spacing: -.3px;
-    }
+.page-head h1 {
+  font-size: 27px;
+  letter-spacing: -.8px;
+  margin: 6px 0;
+}
 
-    .subheading {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
+.page-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
+.btn {
+  border: 0;
+  background: var(--green);
+  color: white;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 750;
+  font-size: 12px;
+}
 
-    .field label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+.btn.secondary {
+  background: #E8EFE8;
+  color: var(--green);
+}
 
-    .field select, .field input {
-      width: 100%;
-      min-width: 0;
-      height: 48px;
-      padding: 0 12px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: white;
-      color: var(--ink);
-      outline: none;
-    }
+.btn.outline {
+  background: white;
+  color: var(--green);
+  border: 1px solid var(--line);
+}
 
-    .field select:focus, .field input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px #087fba18;
-    }
+.hero-card {
+  background: var(--green);
+  color: white;
+  border-radius: 20px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
 
-    .search-button {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      background: linear-gradient(110deg, var(--blue), #0867a0);
-      color: white;
-      font-weight: 750;
-      padding: 15px;
-      margin-top: 17px;
-      box-shadow: 0 7px 15px #087fba25;
-    }
+.hero-card:after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  right: -75px;
+  top: -130px;
+  box-shadow:
+    0 0 0 28px #ffffff08,
+    0 0 0 58px #ffffff05;
+}
 
-    .search-button:active { transform: scale(.99); }
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
 
-    .hint {
-      margin: 12px 0 0;
-      font-size: 11px;
-      line-height: 1.6;
-      color: var(--muted);
-    }
+.hero-label {
+  font-size: 12px;
+  color: #D5E4DA;
+}
 
-    .results {
-      margin-top: 24px;
-    }
+.period {
+  border: 1px solid #ffffff45;
+  background: #ffffff12;
+  color: white;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 11px;
+}
 
-    .results-title {
-      font-size: 18px;
-      margin: 0 0 12px;
-    }
+.total {
+  font-size: clamp(30px,5vw,42px);
+  font-weight: 850;
+  letter-spacing: -1.2px;
+  margin: 16px 0 5px;
+  position: relative;
+  z-index: 1;
+}
 
-    .schedule {
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 17px;
-      padding: 18px;
-      margin-top: 12px;
-    }
+.hero-foot {
+  font-size: 11px;
+  color: #D5E4DA;
+  position: relative;
+  z-index: 1;
+}
 
-    .demo-label {
-      display: inline-block;
-      background: #fff3d9;
-      color: #875a08;
-      border-radius: 7px;
-      padding: 6px 8px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .4px;
-    }
+.hero-stats {
+  display: flex;
+  gap: 28px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff28;
+  position: relative;
+  z-index: 1;
+}
 
-    .route-line {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-      margin: 19px 0;
-    }
+.hero-stats small {
+  display: block;
+  color: #D5E4DA;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
 
-    .route-place:last-child { text-align: right; }
+.hero-stats strong {
+  font-size: 14px;
+}
 
-    .route-place strong {
-      display: block;
-      font-size: 15px;
-      line-height: 1.4;
-    }
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 13px;
+}
 
-    .route-place small {
-      display: block;
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: 11px;
-    }
+.section-title h2 {
+  font-size: 16px;
+  margin: 0;
+}
 
-    .route-arrow {
-      color: var(--blue);
-      font-size: 23px;
-    }
+.section-title p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
 
-    .schedule-info {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      padding: 15px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+}
 
-    .info-label {
-      color: var(--muted);
-      font-size: 11px;
-      margin-bottom: 5px;
-    }
+.metric, .panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
 
-    .info-value {
-      font-weight: 750;
-      font-size: 13px;
-    }
+.metric-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 11px;
+}
 
-    .price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-top: 16px;
-    }
+.metric-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  border-radius: 10px;
+  font-size: 16px;
+}
 
-    .price {
-      font-size: 22px;
-      font-weight: 850;
-      color: var(--navy);
-    }
+.metric strong {
+  display: block;
+  font-size: 18px;
+  margin-top: 13px;
+}
 
-    .price small {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 500;
-      margin-top: 3px;
-    }
+.metric small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
 
-    .disabled-button {
-      border: 0;
-      border-radius: 10px;
-      background: #e5edf2;
-      color: #657b8b;
-      padding: 12px 14px;
-      font-size: 12px;
-      font-weight: 750;
-    }
+.empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed #CBD5CA;
+  border-radius: 15px;
+  font-size: 12px;
+  line-height: 1.7;
+}
 
-    .empty {
-      padding: 23px 16px;
-      border: 1px dashed #b8d2e1;
-      border-radius: 15px;
-      text-align: center;
-      color: var(--muted);
-      background: #ffffffb5;
-      font-size: 13px;
-      line-height: 1.7;
-    }
+.table-wrap {
+  overflow: auto;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
 
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 23px;
-    }
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+}
 
-    .feature {
-      background: white;
-      border: 1px solid #e4eef4;
-      border-radius: 15px;
-      padding: 16px 12px;
-    }
+.table th, .table td {
+  padding: 13px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
 
-    .feature-icon { font-size: 22px; }
-    .feature strong {
-      display: block;
-      font-size: 12px;
-      margin: 9px 0 5px;
-    }
+.table th {
+  color: var(--muted);
+  font-size: 10px;
+  background: #FAFBF8;
+}
 
-    .feature p {
-      margin: 0;
-      font-size: 11px;
-      line-height: 1.6;
-      color: var(--muted);
-    }
+.table tr:last-child td {
+  border-bottom: 0;
+}
 
-    .notice {
-      margin-top: 18px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #fff8e9;
-      color: #75541c;
-      font-size: 11px;
-      line-height: 1.7;
-    }
+.pill {
+  display: inline-block;
+  background: #EDF3ED;
+  color: var(--green-light);
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 750;
+}
 
-    footer {
-      text-align: center;
-      padding: 24px 16px 30px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.8;
-    }
+.muted {
+  color: var(--muted);
+}
 
-    footer strong { color: var(--navy); }
+.hidden {
+  display: none !important;
+}
 
-    @media (min-width: 760px) {
-      .hero { padding-top: 54px; padding-bottom: 100px; }
-      main { padding-left: 24px; padding-right: 24px; }
-      .form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .features { gap: 18px; }
-    }
+.mobile-nav {
+  display: none;
+}
 
-    @media (max-width: 420px) {
-      .hero { padding: 30px 17px 83px; }
-      .panel { padding: 17px; }
-      .brand { font-size: 18px; }
-      .nav-label { font-size: 10px; padding: 7px 9px; }
-      .route-line { gap: 6px; }
-      .route-place strong { font-size: 13px; }
-      .features { gap: 8px; }
-      .feature { padding: 12px 9px; }
-      .feature strong { font-size: 11px; }
-      .feature p { font-size: 10px; }
-      .price { font-size: 19px; }
-    }
-  </style>
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #101A15A8;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 10;
+}
+
+.modal {
+  width: min(100%,470px);
+  background: white;
+  border-radius: 20px;
+  padding: 22px;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-head h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.close {
+  border: 0;
+  background: var(--soft);
+  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 13px;
+}
+
+.field label {
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.field input, .field select {
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 11px;
+  background: white;
+  color: var(--ink);
+  width: 100%;
+}
+
+.field input:focus, .field select:focus {
+  outline: 2px solid #24543E30;
+  border-color: var(--green-light);
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.notice {
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--muted);
+  background: #F5F6F1;
+  padding: 12px;
+  border-radius: 11px;
+  margin-top: 16px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1B3326;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  z-index: 20;
+}
+
+@media(max-width:760px) {
+  .layout {
+    display: block;
+    padding: 20px 15px 90px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .page-head {
+    align-items: center;
+  }
+
+  .page-head h1 {
+    font-size: 24px;
+  }
+
+  .page-head p {
+    max-width: 250px;
+  }
+
+  .page-head > .btn {
+    padding: 11px 12px;
+    white-space: nowrap;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .hero-card {
+    padding: 20px;
+  }
+
+  .hero-stats {
+    gap: 18px;
+  }
+
+  .metric {
+    padding: 13px;
+  }
+
+  .metric strong {
+    font-size: 16px;
+  }
+
+  .mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid var(--line);
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    z-index: 5;
+  }
+
+  .mobile-nav button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 9px;
+    padding: 5px 2px;
+  }
+
+  .mobile-nav button.active {
+    color: var(--green);
+    font-weight: 800;
+  }
+
+  .mobile-nav span {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 3px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <div class="nav">
-      <div class="brand">
-        <div class="brand-icon">⛵</div>
-        <div>
-          GoSpeedMalut
-          <small>JELAJAHI MALUKU UTARA</small>
-        </div>
-      </div>
-      <div class="nav-label">PROTOTIPE WEBSITE</div>
+
+<div class="app">
+
+<header class="topbar">
+  <div>
+    <div class="brand">My<span>Asset</span></div>
+    <div class="tagline">PERSONAL WEALTH MANAGEMENT</div>
+  </div>
+  <div>
+    <button class="icon-btn" aria-label="Notifikasi">♧</button>
+    <button class="icon-btn" aria-label="Profil">●</button>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="nav-label">MENU UTAMA</div>
+
+  <nav class="nav">
+    <button class="active" data-page="dashboard">
+      <span>▦</span>Dashboard
+    </button>
+    <button data-page="assets">
+      <span>◫</span>Semua Aset
+    </button>
+    <button data-page="activity">
+      <span>↕</span>Riwayat
+    </button>
+    <button data-page="analytics">
+      <span>▥</span>Analisis
+    </button>
+  </nav>
+
+  <div class="sidebar-note">
+    <b>Ruang finansial pribadi</b><br>
+    Catat aset, pantau nilainya, dan lihat perkembangan kekayaan dari waktu ke waktu.
+  </div>
+</aside>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+
+<section id="dashboardPage">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Ringkasan keuangan</div>
+      <h1>Dashboard</h1>
+      <p>Pantau seluruh aset dan perkembangan kekayaanmu.</p>
     </div>
-  </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="eyebrow">🌊 Layanan perjalanan antarpulau</div>
-      <h1>Perjalanan laut,<br>lebih mudah.</h1>
-      <p>
-        Cari rute speedboat, lihat jadwal, dan rencanakan perjalanan
-        antarpulau di Maluku Utara dalam satu tempat.
-      </p>
+    <button class="btn" id="addAssetTop">
+      ＋ Tambah aset
+    </button>
+  </div>
+
+  <div class="hero-card">
+
+    <div class="hero-top">
+      <div class="hero-label">Total nilai aset tercatat</div>
+      <select class="period" aria-label="Periode">
+        <option>Saat ini</option>
+      </select>
     </div>
-  </section>
 
-  <main>
-    <section class="panel">
-      <div class="section-heading">
-        <div class="symbol">⌕</div>
-        <div>
-          <h2>Cari tiket speedboat</h2>
-          <p class="subheading">Pilih perjalanan yang kamu inginkan.</p>
-        </div>
+    <div class="total" id="totalValue">Rp0</div>
+
+    <div class="hero-foot">
+      Nilai berdasarkan data yang kamu masukkan.
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <small>Jumlah aset</small>
+        <strong id="assetCount">0 aset</strong>
       </div>
 
-      <form id="searchForm">
-        <div class="form-grid">
-          <div class="field">
-            <label for="origin">Pelabuhan asal</label>
-            <select id="origin" required>
-              <option value="1">Kotabaru, Ternate</option>
-              <option value="2">Mangga Dua, Ternate</option>
-              <option value="3">Sofifi</option>
-              <option value="4">Guraping, Oba</option>
-              <option value="5">Loleo</option>
-              <option value="6">Moti</option>
-              <option value="7">Makeang</option>
-              <option value="8">Labuha</option>
-              <option value="9">Rum</option>
-              <option value="10">Kayoa</option>
-              <option value="11">Goto</option>
-              <option value="12">Sidangoli</option>
-              <option value="13">Saketa</option>
-            </select>
+      <div>
+        <small>Kategori aktif</small>
+        <strong id="categoryCount">0 kategori</strong>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-title">
+    <div>
+      <h2>Komposisi aset</h2>
+      <p>Ringkasan berdasarkan kategori.</p>
+    </div>
+
+    <button class="btn secondary" data-goto="assets">
+      Lihat semua
+    </button>
+  </div>
+
+  <div class="grid" id="categoryMetrics"></div>
+
+  <div class="section-title">
+    <div>
+      <h2>Aset terbaru</h2>
+      <p>Catatan aset yang baru ditambahkan.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="recentAssets">
+    <div class="empty">
+      Belum ada aset. Pilih <b>Tambah aset</b> untuk mulai mencatat kekayaanmu.
+    </div>
+  </div>
+
+  <div class="notice">
+    Versi awal MyAsset: data masih disimpan secara lokal di browser perangkat ini.
+    Belum ada akun, sinkronisasi cloud, atau harga pasar otomatis.
+    Jangan masukkan informasi sensitif sebelum backend dan keamanan akun selesai disiapkan.
+  </div>
+
+</section>
+
+<!-- SEMUA ASET -->
+
+<section id="assetsPage" class="hidden">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Portofolio</div>
+      <h1>Semua Aset</h1>
+      <p>Kelola daftar aset yang kamu miliki.</p>
+    </div>
+
+    <button class="btn" id="addAssetList">
+      ＋ Tambah aset
+    </button>
+  </div>
+
+  <div class="section-title">
+    <div>
+      <h2>Daftar aset</h2>
+      <p id="assetListCount">0 aset tercatat</p>
+    </div>
+  </div>
+
+  <div id="assetTable"></div>
+
+</section>
+
+<!-- RIWAYAT -->
+
+<section id="activityPage" class="hidden">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Aktivitas</div>
+      <h1>Riwayat</h1>
+      <p>Catatan aset yang ditambahkan melalui aplikasi ini.</p>
+    </div>
+  </div>
+
+  <div id="activityList"></div>
+
+</section>
+
+<!-- ANALISIS -->
+
+<section id="analyticsPage" class="hidden">
+
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Insight</div>
+      <h1>Analisis</h1>
+      <p>Gambaran distribusi nilai aset berdasarkan kategori.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="analysisContent"></div>
+
+  <div class="notice">
+    Grafik performa, keuntungan/rugi, dan perbandingan periode akan diaktifkan
+    setelah data transaksi dan histori valuasi tersedia.
+  </div>
+
+</section>
+
+</main>
+</div>
+
+<nav class="mobile-nav">
+  <button class="active" data-page="dashboard">
+    <span>▦</span>Dashboard
+  </button>
+  <button data-page="assets">
+    <span>◫</span>Aset
+  </button>
+  <button data-page="activity">
+    <span>↕</span>Riwayat
+  </button>
+  <button data-page="analytics">
+    <span>▥</span>Analisis
+  </button>
+</nav>
+
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+
+/* =====================================
+   KONFIGURASI KATEGORI ASET
+===================================== */
+
+const categories = {
+
+  saham_id: {
+    name: "Saham Indonesia",
+    icon: "📈"
+  },
+
+  saham_us: {
+    name: "Saham Amerika",
+    icon: "🌎"
+  },
+
+  crypto: {
+    name: "Crypto",
+    icon: "₿"
+  },
+
+  gold: {
+    name: "Emas",
+    icon: "🪙"
+  },
+
+  cash: {
+    name: "Kas & Tabungan",
+    icon: "💵"
+  },
+
+  property: {
+    name: "Properti & Aset Lain",
+    icon: "🏠"
+  }
+
+};
+
+
+/* =====================================
+   PENYIMPANAN DATA LOKAL
+===================================== */
+
+const STORE = "myasset_v1_assets";
+
+let assets = [];
+
+try {
+
+  assets = JSON.parse(
+    localStorage.getItem(STORE) || "[]"
+  );
+
+  if (!Array.isArray(assets)) {
+    assets = [];
+  }
+
+} catch (error) {
+
+  assets = [];
+
+}
+
+
+/* =====================================
+   FUNGSI DASAR
+===================================== */
+
+const rupiah = value => {
+
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0
+  }).format(Number(value) || 0);
+
+};
+
+
+const safe = value => {
+
+  return String(value).replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char])
+  );
+
+};
+
+
+function save() {
+
+  localStorage.setItem(
+    STORE,
+    JSON.stringify(assets)
+  );
+
+  render();
+
+}
+
+
+function showToast(message) {
+
+  const root = document.getElementById("toastRoot");
+
+  root.innerHTML =
+    '<div class="toast">' +
+    safe(message) +
+    '</div>';
+
+  setTimeout(() => {
+    root.innerHTML = "";
+  }, 2200);
+
+}
+
+
+/* =====================================
+   RENDER DASHBOARD
+===================================== */
+
+function render() {
+
+  const total = assets.reduce(
+    (sum, asset) => sum + Number(asset.value || 0),
+    0
+  );
+
+  document.getElementById("totalValue").textContent =
+    rupiah(total);
+
+  document.getElementById("assetCount").textContent =
+    assets.length + " aset";
+
+  const usedCategories = Object.keys(categories).filter(
+    key => assets.some(asset => asset.category === key)
+  );
+
+  document.getElementById("categoryCount").textContent =
+    usedCategories.length + " kategori";
+
+
+  /* KATEGORI */
+
+  const metrics = document.getElementById("categoryMetrics");
+
+  metrics.innerHTML = Object.entries(categories).map(
+    ([key, category]) => {
+
+      const items = assets.filter(
+        asset => asset.category === key
+      );
+
+      const sum = items.reduce(
+        (value, asset) => value + Number(asset.value || 0),
+        0
+      );
+
+      return `
+        <div class="metric">
+
+          <div class="metric-top">
+            <span>${category.name}</span>
+
+            <span class="metric-icon">
+              ${category.icon}
+            </span>
           </div>
 
-          <div class="field">
-            <label for="destination">Pelabuhan tujuan</label>
-            <select id="destination" required>
-              <option value="3">Sofifi</option>
-              <option value="1">Kotabaru, Ternate</option>
-              <option value="2">Mangga Dua, Ternate</option>
-              <option value="4">Guraping, Oba</option>
-              <option value="5">Loleo</option>
-              <option value="6">Moti</option>
-              <option value="7">Makeang</option>
-              <option value="8">Labuha</option>
-              <option value="9">Rum</option>
-              <option value="10">Kayoa</option>
-              <option value="11">Goto</option>
-              <option value="12">Sidangoli</option>
-              <option value="13">Saketa</option>
-            </select>
-          </div>
+          <strong>${rupiah(sum)}</strong>
 
-          <div class="field">
-            <label for="travelDate">Tanggal berangkat</label>
-            <input id="travelDate" type="date" value="2026-10-20" required>
-          </div>
+          <small>
+            ${items.length} catatan aset
+          </small>
 
-          <div class="field">
-            <label for="passengers">Jumlah penumpang</label>
-            <select id="passengers" required>
-              <option value="1">1 penumpang</option>
-              <option value="2" selected>2 penumpang</option>
-              <option value="3">3 penumpang</option>
-              <option value="4">4 penumpang</option>
-              <option value="5">5 penumpang</option>
-              <option value="6">6 penumpang</option>
-            </select>
-          </div>
         </div>
+      `;
 
-        <button class="search-button" type="submit">Cari jadwal →</button>
-        <p class="hint">
-          Saat ini pencarian menggunakan data demo. Jadwal dan ketersediaan
-          resmi belum terhubung ke database.
+    }
+  ).join("");
+
+
+  /* ASET TERBARU */
+
+  const recent = [...assets]
+    .sort((a,b) => b.created - a.created)
+    .slice(0,4);
+
+  document.getElementById("recentAssets").innerHTML =
+    recent.length
+      ? recent.map(assetRow).join("")
+      : `
+        <div class="empty">
+          Belum ada aset. Pilih <b>Tambah aset</b>
+          untuk mulai mencatat kekayaanmu.
+        </div>
+      `;
+
+
+  /* DAFTAR ASET */
+
+  document.getElementById("assetListCount").textContent =
+    assets.length + " aset tercatat";
+
+  document.getElementById("assetTable").innerHTML =
+    assets.length
+      ? `
+        <div class="table-wrap">
+
+          <table class="table">
+
+            <thead>
+              <tr>
+                <th>Nama aset</th>
+                <th>Kategori</th>
+                <th>Nilai saat ini</th>
+                <th>Tanggal catat</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              ${[...assets]
+                .sort((a,b) => b.created - a.created)
+                .map(asset => `
+
+                  <tr>
+
+                    <td>
+                      <b>${safe(asset.name)}</b>
+                    </td>
+
+                    <td>
+                      <span class="pill">
+                        ${categories[asset.category].name}
+                      </span>
+                    </td>
+
+                    <td>
+                      <b>${rupiah(asset.value)}</b>
+                    </td>
+
+                    <td>
+                      ${safe(asset.date)}
+                    </td>
+
+                    <td>
+                      <button
+                        class="btn outline"
+                        style="padding:7px 9px"
+                        onclick="removeAsset('${asset.id}')"
+                      >
+                        Hapus
+                      </button>
+                    </td>
+
+                  </tr>
+
+                `).join("")}
+
+            </tbody>
+
+          </table>
+
+        </div>
+      `
+      : `
+        <div class="empty">
+          Belum ada aset tercatat.
+        </div>
+      `;
+
+
+  /* RIWAYAT */
+
+  document.getElementById("activityList").innerHTML =
+    recent.length
+      ? `
+        <div class="panel">
+
+          ${recent.map(asset => `
+
+            <div style="
+              padding:12px 0;
+              border-bottom:1px solid var(--line)
+            ">
+
+              <b>${safe(asset.name)}</b>
+
+              <div class="muted" style="
+                font-size:11px;
+                margin-top:5px
+              ">
+                Aset ditambahkan ·
+                ${safe(asset.date)} ·
+                ${rupiah(asset.value)}
+              </div>
+
+            </div>
+
+          `).join("")}
+
+        </div>
+      `
+      : `
+        <div class="empty">
+          Belum ada aktivitas.
+        </div>
+      `;
+
+
+  /* ANALISIS */
+
+  document.getElementById("analysisContent").innerHTML =
+    total
+      ? Object.entries(categories).map(([key,category]) => {
+
+          const value = assets
+            .filter(asset => asset.category === key)
+            .reduce(
+              (sum,asset) => sum + Number(asset.value || 0),
+              0
+            );
+
+          if (!value) return "";
+
+          const percentage = Math.round(
+            value / total * 100
+          );
+
+          return `
+
+            <div style="margin:15px 0">
+
+              <div style="
+                display:flex;
+                justify-content:space-between;
+                font-size:12px;
+                margin-bottom:7px
+              ">
+
+                <b>
+                  ${category.icon} ${category.name}
+                </b>
+
+                <span>
+                  ${rupiah(value)} · ${percentage}%
+                </span>
+
+              </div>
+
+              <div style="
+                height:8px;
+                background:#EDF0E9;
+                border-radius:9px;
+                overflow:hidden
+              ">
+
+                <div style="
+                  height:100%;
+                  width:${percentage}%;
+                  background:#24543E;
+                  border-radius:9px
+                "></div>
+
+              </div>
+
+            </div>
+
+          `;
+
+        }).join("")
+      : `
+        <div class="empty">
+          Tambahkan aset untuk melihat komposisi portofolio.
+        </div>
+      `;
+
+}
+
+
+/* =====================================
+   TAMPILAN ASET
+===================================== */
+
+function assetRow(asset) {
+
+  const category = categories[asset.category];
+
+  return `
+
+    <div style="
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:12px 0;
+      border-bottom:1px solid var(--line)
+    ">
+
+      <div style="
+        width:42px;
+        height:42px;
+        flex:none;
+        border-radius:13px;
+        background:var(--soft);
+        display:grid;
+        place-items:center;
+        font-size:20px
+      ">
+        ${category.icon}
+      </div>
+
+      <div style="min-width:0">
+
+        <h3 style="
+          font-size:12px;
+          margin:0 0 4px
+        ">
+          ${safe(asset.name)}
+        </h3>
+
+        <p style="
+          font-size:10px;
+          color:var(--muted);
+          margin:0
+        ">
+          ${category.name}
         </p>
-      </form>
-    </section>
 
-    <section class="results" id="results" aria-live="polite">
-      <h2 class="results-title">Contoh jadwal perjalanan</h2>
-      <div class="schedule">
-        <span class="demo-label">DEMO · BUKAN JADWAL RESMI</span>
-        <div class="route-line">
-          <div class="route-place">
-            <strong>Kotabaru</strong>
-            <small>Ternate · 08.00 WIT</small>
-          </div>
-          <div class="route-arrow">→</div>
-          <div class="route-place">
-            <strong>Sofifi</strong>
-            <small>Maluku Utara</small>
-          </div>
-        </div>
-        <div class="schedule-info">
-          <div>
-            <div class="info-label">Tanggal</div>
-            <div class="info-value">20 Oktober 2026</div>
-          </div>
-          <div>
-            <div class="info-label">Armada</div>
-            <div class="info-value">Speedboat Demo A</div>
-          </div>
-          <div>
-            <div class="info-label">Kapasitas armada</div>
-            <div class="info-value">20 kursi</div>
-          </div>
-          <div>
-            <div class="info-label">Status</div>
-            <div class="info-value">Menunggu konfirmasi</div>
-          </div>
-        </div>
-        <div class="price-row">
-          <div class="price">
-            Rp63.000
-            <small>per penumpang dewasa · tarif demo</small>
-          </div>
-          <button class="disabled-button" type="button"
-            title="Pemesanan belum diaktifkan" disabled>
-            Pesan tiket
-          </button>
-        </div>
       </div>
-    </section>
 
-    <section class="features">
-      <div class="feature">
-        <div class="feature-icon">⚓</div>
-        <strong>Pilihan pelabuhan</strong>
-        <p>Kenali rute perjalanan antarpulau.</p>
+      <div style="
+        margin-left:auto;
+        text-align:right;
+        font-weight:800;
+        font-size:13px;
+        white-space:nowrap
+      ">
+        ${rupiah(asset.value)}
       </div>
-      <div class="feature">
-        <div class="feature-icon">🗓️</div>
-        <strong>Info perjalanan</strong>
-        <p>Lihat contoh tanggal dan waktu keberangkatan.</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">🎫</div>
-        <strong>Rencana e-tiket</strong>
-        <p>Sistem tiket digital akan dikembangkan berikutnya.</p>
-      </div>
-    </section>
 
-    <div class="notice">
-      <strong>Catatan demonstrasi:</strong> Website ini masih berupa prototipe.
-      Jadwal belum dikonfirmasi operator, pembayaran QRIS belum aktif,
-      dan pemesanan maupun pengiriman tiket melalui WhatsApp belum tersedia.
-      Harga anak Rp0 di database juga masih nilai sementara, bukan tarif resmi.
     </div>
-  </main>
 
-  <footer>
-    <strong>GoSpeedMalut</strong><br>
-    Prototipe sistem informasi perjalanan speedboat Maluku Utara.<br>
-    © 2026 GoSpeedMalut
-  </footer>
+  `;
 
-  <script>
-    const form = document.getElementById("searchForm");
-    const origin = document.getElementById("origin");
-    const destination = document.getElementById("destination");
-    const travelDate = document.getElementById("travelDate");
-    const results = document.getElementById("results");
+}
 
-    const portNames = {
-      1: "Kotabaru, Ternate",
-      2: "Mangga Dua, Ternate",
-      3: "Sofifi",
-      4: "Guraping, Oba",
-      5: "Loleo",
-      6: "Moti",
-      7: "Makeang",
-      8: "Labuha",
-      9: "Rum",
-      10: "Kayoa",
-      11: "Goto",
-      12: "Sidangoli",
-      13: "Saketa"
-    };
 
-    function formatDate(dateString) {
-      const parts = dateString.split("-").map(Number);
-      const date = new Date(parts[0], parts[1] - 1, parts[2]);
-      return date.toLocaleDateString("id-ID", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      });
+/* =====================================
+   HAPUS ASET
+===================================== */
+
+function removeAsset(id) {
+
+  if (!confirm("Hapus catatan aset ini?")) {
+    return;
+  }
+
+  assets = assets.filter(
+    asset => asset.id !== id
+  );
+
+  save();
+
+  showToast("Aset dihapus.");
+
+}
+
+
+/* =====================================
+   FORM TAMBAH ASET
+===================================== */
+
+function openModal() {
+
+  const options = Object.entries(categories)
+    .map(([key,category]) => `
+      <option value="${key}">
+        ${category.name}
+      </option>
+    `)
+    .join("");
+
+  document.getElementById("modalRoot").innerHTML = `
+
+    <div class="modal-backdrop" id="backdrop">
+
+      <div class="modal" role="dialog" aria-modal="true">
+
+        <div class="modal-head">
+
+          <h2>Tambah aset</h2>
+
+          <button
+            class="close"
+            id="closeModal"
+            aria-label="Tutup"
+          >
+            ×
+          </button>
+
+        </div>
+
+        <form id="assetForm">
+
+          <div class="field">
+
+            <label for="assetName">
+              Nama aset
+            </label>
+
+            <input
+              id="assetName"
+              maxlength="70"
+              placeholder="Contoh: BBRI, Bitcoin, Tabungan BCA"
+              required
+            >
+
+          </div>
+
+          <div class="field">
+
+            <label for="assetCategory">
+              Kategori
+            </label>
+
+            <select id="assetCategory">
+              ${options}
+            </select>
+
+          </div>
+
+          <div class="field">
+
+            <label for="assetValue">
+              Nilai saat ini (Rupiah)
+            </label>
+
+            <input
+              id="assetValue"
+              type="number"
+              min="0"
+              step="1"
+              inputmode="numeric"
+              placeholder="Contoh: 1500000"
+              required
+            >
+
+          </div>
+
+          <div class="field">
+
+            <label for="assetDate">
+              Tanggal pencatatan
+            </label>
+
+            <input
+              id="assetDate"
+              type="date"
+              value="${new Date().toISOString().slice(0,10)}"
+              required
+            >
+
+          </div>
+
+          <div class="form-actions">
+
+            <button
+              type="button"
+              class="btn outline"
+              id="cancelModal"
+            >
+              Batal
+            </button>
+
+            <button
+              type="submit"
+              class="btn"
+            >
+              Simpan aset
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  `;
+
+
+  const close = () => {
+    document.getElementById("modalRoot").innerHTML = "";
+  };
+
+
+  document.getElementById("closeModal").onclick = close;
+
+  document.getElementById("cancelModal").onclick = close;
+
+
+  document.getElementById("backdrop").addEventListener(
+    "click",
+    event => {
+      if (event.target.id === "backdrop") {
+        close();
+      }
+    }
+  );
+
+
+  document.getElementById("assetForm").onsubmit = event => {
+
+    event.preventDefault();
+
+    const name = document
+      .getElementById("assetName")
+      .value.trim();
+
+    const value = Number(
+      document.getElementById("assetValue").value
+    );
+
+    if (
+      !name ||
+      !Number.isFinite(value) ||
+      value < 0
+    ) {
+      return;
     }
 
-    origin.addEventListener("change", () => {
-      if (origin.value === destination.value) {
-        destination.value = origin.value === "3" ? "1" : "3";
-      }
+
+    assets.push({
+
+      id:
+        Date.now().toString(36) +
+        Math.random().toString(36).slice(2,7),
+
+      name,
+
+      category:
+        document.getElementById("assetCategory").value,
+
+      value,
+
+      date:
+        document.getElementById("assetDate").value,
+
+      created: Date.now()
+
     });
 
-    destination.addEventListener("change", () => {
-      if (origin.value === destination.value) {
-        origin.value = destination.value === "3" ? "1" : "3";
-      }
-    });
 
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
+    save();
 
-      const from = origin.value;
-      const to = destination.value;
-      const date = travelDate.value;
-      const count = document.getElementById("passengers").value;
+    close();
 
-      if (from === to) {
-        alert("Pelabuhan asal dan tujuan harus berbeda.");
-        return;
-      }
+    showToast("Aset berhasil dicatat.");
 
-      if (from === "1" && to === "3" && date === "2026-10-20") {
-        results.innerHTML = `
-          <h2 class="results-title">Hasil pencarian</h2>
-          <div class="schedule">
-            <span class="demo-label">DEMO · BUKAN JADWAL RESMI</span>
-            <div class="route-line">
-              <div class="route-place">
-                <strong>${portNames[from]}</strong>
-                <small>08.00 WIT</small>
-              </div>
-              <div class="route-arrow">→</div>
-              <div class="route-place">
-                <strong>${portNames[to]}</strong>
-                <small>Tujuan</small>
-              </div>
-            </div>
-            <div class="schedule-info">
-              <div>
-                <div class="info-label">Tanggal</div>
-                <div class="info-value">${formatDate(date)}</div>
-              </div>
-              <div>
-                <div class="info-label">Armada</div>
-                <div class="info-value">Speedboat Demo A</div>
-              </div>
-              <div>
-                <div class="info-label">Jumlah penumpang</div>
-                <div class="info-value">${count} orang</div>
-              </div>
-              <div>
-                <div class="info-label">Status</div>
-                <div class="info-value">Menunggu konfirmasi</div>
-              </div>
-            </div>
-            <div class="price-row">
-              <div class="price">
-                Rp${(63000 * Number(count)).toLocaleString("id-ID")}
-                <small>total tarif demo untuk ${count} penumpang dewasa</small>
-              </div>
-              <button class="disabled-button" type="button" disabled>
-                Pesan tiket
-              </button>
-            </div>
-          </div>
-          <p class="hint">Harga total ini mengasumsikan semua penumpang dewasa.
-          Pemesanan dan pembayaran belum diaktifkan.</p>
-        `;
-      } else {
-        results.innerHTML = `
-          <h2 class="results-title">Hasil pencarian</h2>
-          <div class="empty">
-            <div style="font-size:28px;margin-bottom:8px">🌊</div>
-            <strong>Belum ada jadwal demo untuk pilihan ini.</strong><br>
-            Rute: ${portNames[from]} → ${portNames[to]}<br>
-            Tanggal: ${formatDate(date)}<br><br>
-            Jadwal resmi perlu dimuat dari database dan dikonfirmasi operator.
-          </div>
-        `;
-      }
+  };
 
-      results.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  </script>
+
+  document.getElementById("assetName").focus();
+
+}
+
+
+/* =====================================
+   NAVIGASI HALAMAN
+===================================== */
+
+function go(page) {
+
+  const pages = [
+    "dashboard",
+    "assets",
+    "activity",
+    "analytics"
+  ];
+
+  pages.forEach(name => {
+
+    document
+      .getElementById(name + "Page")
+      .classList.toggle("hidden", name !== page);
+
+  });
+
+
+  document.querySelectorAll("[data-page]").forEach(button => {
+
+    button.classList.toggle(
+      "active",
+      button.dataset.page === page
+    );
+
+  });
+
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+/* =====================================
+   EVENT LISTENER
+===================================== */
+
+document.querySelectorAll("[data-page]").forEach(button => {
+
+  button.addEventListener("click", () => {
+    go(button.dataset.page);
+  });
+
+});
+
+
+document.querySelectorAll("[data-goto]").forEach(button => {
+
+  button.addEventListener("click", () => {
+    go(button.dataset.goto);
+  });
+
+});
+
+
+document
+  .getElementById("addAssetTop")
+  .addEventListener("click", openModal);
+
+
+document
+  .getElementById("addAssetList")
+  .addEventListener("click", openModal);
+
+
+/* =====================================
+   INISIALISASI APLIKASI
+===================================== */
+
+render();
+
+</script>
+
 </body>
 </html>
